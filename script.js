@@ -141,7 +141,7 @@ function startGame() {
 
     // Reset game board
     board = [];
-    gold = 0;
+    gold = 1000000000000000000;
     level = 1;
     TOTAL_MINES = 10;
     revealedCount = 0;
