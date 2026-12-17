@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minesweeper: Roguelike</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- Ending Modal -->
+<div id="ending-modal" class="shop-modal">
+    <div class="shop-content ending-content">
+        <div class="shop-header">
+            <h2 id="ending-title">ENDING</h2>
+        </div>
+
+        <video id="ending-video" controls>
+            <source id="ending-video-source" src="" type="video/mp4">
+            Your browser does not support video.
+        </video>
+
+        <p id="ending-description"></p>
+
+        <button id="close-ending">CLOSE</button>
+    </div>
+</div>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- Header -->
+        <header class="game-header">
+            <h1>MINESWEEPER</h1>
+            <p>ROGUELIKE ADVENTURE</p>
+        </header>
+
+        <!-- Player Status -->
+        <section class="status-panel">
+
+            <div class="status-box">
+                <span>GOLD</span>
+                <h2 id="gold">0 G</h2>
+            </div>
+
+            <div class="status-box">
+                <span>LEVEL</span>
+                <h2 id="level">1</h2>
+            </div>
+
+            <div class="status-box">
+                <span>MINES</span>
+                <h2 id="mines">10</h2>
+            </div>
+
+            <div class="status-box">
+                <span>TIME</span>
+                <h2 id="timer">00:00</h2>
+            </div>
+
+        </section>
+
+        <!-- Game Board -->
+        <main class="board-section">
+
+            <div class="board-header">
+                <h2>GAME BOARD</h2>
+                <p id="game-message"></p>
+                <button id="shop-button">SHOP</button>
+
+            </div>
+
+            <div id="game-board" class="game-board"></div>
+            <button id="finish-button">FINISH ROUND</button>
+
+            <!-- SHOP WINDOW -->
+            <div id="shop-modal" class="shop-modal">
+
+                <div class="shop-content">
+
+                    <div class="shop-header">
+                        <h2>ITEM SHOP</h2>
+                        <button id="close-shop">X</button>
+                    </div>
+
+                    <p class="shop-gold">
+                        Your Gold: <span id="shop-gold">0</span> G
+                    </p>
+
+                    <div id="shop-items" class="shop-items">
+
+                        <div class="shop-item">
+                            <div>
+                                <h3>Safe Reveal</h3>
+                                <p>เปิดช่องปลอดภัยให้อัตโนมัติ 1 ช่อง</p>
+                                <span id="price-safeReveal">40 G</span>
+                            </div>
+                            <button onclick="buyItem('safeReveal')">
+                                BUY
+                            </button>
+                        </div>
+
+                        <div class="shop-item">
+                            <div>
+                                <h3>Mine Detector</h3>
+                                <p>ตรวจสอบว่าช่องที่เลือกมีระเบิดหรือไม่</p>
+                                <span id="price-mineDetector">60 G</span>
+                            </div>
+                            <button onclick="buyItem('mineDetector')">
+                                BUY
+                            </button>
+                        </div>
+
+                        <div class="shop-item">
+                            <div>
+                                <h3>Protection Shield</h3>
+                                <p>ป้องกันระเบิดได้ 1 ครั้ง</p>
+                                <span id="price-shield">100 G</span>
+                            </div>
+                            <button onclick="buyItem('shield')">
+                                BUY
+                            </button>
+                        </div>
+
+                        <div class="shop-item">
+                            <div>
+                                <h3>Gold Bonus</h3>
+                                <p>เพิ่มเงินที่ได้รับจากการเปิดช่องเป็น 2 เท่า</p>
+                                <span id="price-goldBonus">80 G</span>
+                            </div>
+                            <button onclick="buyItem('goldBonus')">
+                                BUY
+                            </button>
+                        </div>
+
+                        <div class="shop-item">
+                            <h3>🎬 Ending Ticket</h3>
+                            <p>สุ่มรับชมฉากจบ 1 ใน 3 แบบ</p>
+                            <p>ราคา: <span id="price-endingTicket">10</span> G</p>
+                            <button onclick="buyItem('endingTicket')">BUY</button>
+                            </div>
+
+                        <div class="shop-item" id="special-ending-shop-item" style="display:none;">
+                            <h3>🌟 Special Ending Ticket</h3>
+                            <p>ไอเทมสำหรับรับชมฉากจบพิเศษ</p>
+                            <p>ราคา: <span id="price-specialEndingTicket">300</span> G</p>
+                            <button onclick="buyItem('specialEndingTicket')">BUY</button>
+                        </div>
+
+                    </div>
+
+                    <p id="shop-message"></p>
+
+                </div>
+
+            </div>
+
+
+            <p id="game-message">Find the safe tiles!</p>
+
+        </main>
+
+        <!-- Inventory -->
+        <section class="inventory-section">
+            <h2>INVENTORY</h2>
+            <div id="inventory">
+                No items yet
+            </div>
+        </section>
+
+        <!-- PENALTY WINDOW -->
+        <div id="penalty-modal" class="shop-modal">
+            <div class="shop-content">
+                <div class="shop-header">
+                    <h2>⚠️ PENALTY</h2>
+                </div>
+
+                <p id="penalty-description">
+                    Choose an item or buff to sacrifice.
+                </p>
+
+                <div id="penalty-options" class="shop-items"></div>
+
+                <p id="penalty-message"></p>
+            </div>
+        </div>
+
+        <!-- Game Controls -->
+        <footer class="game-footer">
+            <button id="restart-button">NEW GAME</button>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
