@@ -143,6 +143,7 @@ function startGame() {
     board = [];
     gold = 0;
     level = 1;
+    TOTAL_MINES = 10;
     revealedCount = 0;
     flagCount = 0;
     gameOver = false;
@@ -175,6 +176,8 @@ function startGame() {
     };
 
     // Update display
+    document.getElementById("level").textContent = level;
+    document.getElementById("mines").textContent = TOTAL_MINES;
     updateGold();
     updateInventory();
     updateShopGold();
